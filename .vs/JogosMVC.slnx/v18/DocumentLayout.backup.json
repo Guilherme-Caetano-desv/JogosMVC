@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Code_C#_GG\\JogosMVC\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E59019C4-BC0A-5491-A80D-93CC201A52EF}|JogosMVC\\JogosMVC.csproj|d:\\code_c#_gg\\jogosmvc\\jogosmvc\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{E59019C4-BC0A-5491-A80D-93CC201A52EF}|JogosMVC\\JogosMVC.csproj|solutionrelative:jogosmvc\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Code_C#_GG\\JogosMVC\\JogosMVC\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "JogosMVC\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Code_C#_GG\\JogosMVC\\JogosMVC\\Views\\Home\\Index.cshtml*",
+              "RelativeToolTip": "JogosMVC\\Views\\Home\\Index.cshtml*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-14T13:16:39.754Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

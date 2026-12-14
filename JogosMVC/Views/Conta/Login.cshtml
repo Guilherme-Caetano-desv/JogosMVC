@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    /* Estética inspirada na Steam */
+    body {
+        background-color: #1b2838;
+        background-image: linear-gradient(rgba(23, 26, 33, 0.45), rgba(27, 40, 56, 0.65)), url('/img/Jogos.png') !important;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center center;
+        color: #c7d5e0;
+        font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    }
+
+    .steam-card {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        border-radius: 4px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .steam-header {
+        border-bottom: 1px solid #2a475e;
+        padding-bottom: 15px;
+        margin-bottom: 24px;
+    }
+
+    .steam-title {
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 300;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    .steam-danger-box {
+        background-color: rgba(169, 34, 34, 0.18);
+        border: 1px solid #a92222;
+        border-left: 4px solid #ff4c4c;
+        color: #ffb3b3;
+        padding: 12px 16px;
+        border-radius: 3px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+    }
+
+    .steam-form-panel {
+        background-color: #101822;
+        border: 1px solid #2a475e;
+        border-radius: 3px;
+        padding: 20px;
+    }
+
+    .steam-meta-label {
+        color: #556772;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .steam-input {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        color: #ffffff;
+        border-radius: 2px;
+        padding: 10px 14px;
+        width: 100%;
+    }
+
+        .steam-input:focus {
+            outline: none;
+            border-color: #66c0f4;
+            box-shadow: 0 0 0 2px rgba(102, 192, 244, 0.2);
+        }
+
+    .btn-steam-primary {
+        background: linear-gradient(90deg, #47bfff 0%, #1a44c2 100%);
+        border: none;
+        color: #ffffff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 26px;
+        border-radius: 2px;
+        width: 100%;
+        transition: filter 0.2s;
+    }
+
+        .btn-steam-primary:hover {
+            filter: brightness(1.15);
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-5 col-md-7">
+            <div class="steam-card p-4 p-md-5">
+
+                <div class="steam-header d-flex align-items-center justify-content-between">
+                    <h2 class="steam-title">Iniciar Sessão</h2>
+                    <span class="badge" style="background-color: #2a475e; color: #66c0f4;">ACESSO</span>
+                </div>
+
+                @if (ViewBag.Erro != null)
+                {
+                    <div class="steam-danger-box">
+                        @ViewBag.Erro
+                    </div>
+                }
+
+                <form asp-action="Login" method="post">
+                    <div class="steam-form-panel">
+                        <div class="mb-3">
+                            <label for="email" class="steam-meta-label">E-mail</label>
+                            <input type="email" id="email" name="email" class="steam-input" required />
+                        </div>
+
+                        <div>
+                            <label for="senha" class="steam-meta-label">Senha</label>
+                            <input type="password" id="senha" name="senha" class="steam-input" required />
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-steam-primary">Entrar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

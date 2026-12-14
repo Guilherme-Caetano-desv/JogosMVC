@@ -1,0 +1,150 @@
+﻿@model Usuario
+
+@{
+    ViewData["Title"] = "Novo Usuário";
+}
+
+<style>
+    /* Estética inspirada na Steam */
+    body {
+        background-color: #1b2838;
+        background-image: linear-gradient(rgba(23, 26, 33, 0.45), rgba(27, 40, 56, 0.65)), url('/img/Jogo2.png') !important;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center center;
+        color: #c7d5e0;
+        font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    }
+
+    .steam-card {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        border-radius: 4px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .steam-header {
+        border-bottom: 1px solid #2a475e;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .steam-title {
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 300;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    .steam-form-panel {
+        background-color: #101822;
+        border: 1px solid #2a475e;
+        border-radius: 3px;
+        padding: 20px;
+    }
+
+    .steam-meta-label {
+        color: #556772;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .steam-input {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        color: #ffffff;
+        border-radius: 2px;
+        padding: 10px 14px;
+        width: 100%;
+    }
+
+        .steam-input:focus {
+            outline: none;
+            border-color: #66c0f4;
+            box-shadow: 0 0 0 2px rgba(102, 192, 244, 0.2);
+        }
+
+    /* Botão Verde Steam (Salvar) */
+    .btn-steam-success {
+        background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+        border: none;
+        color: #d2efa9;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 26px;
+        border-radius: 2px;
+        transition: filter 0.2s;
+    }
+
+        .btn-steam-success:hover {
+            filter: brightness(1.15);
+            color: #ffffff;
+        }
+
+    /* Botão Secundário (Cancelar) */
+    .btn-steam-secondary {
+        background-color: rgba(103, 193, 245, 0.2);
+        color: #67c1f5;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 2px;
+        text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+        .btn-steam-secondary:hover {
+            background-color: #67c1f5;
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="steam-card p-4 p-md-5">
+
+                <div class="steam-header d-flex align-items-center justify-content-between">
+                    <h2 class="steam-title">Novo Usuário</h2>
+                    <span class="badge" style="background-color: #2a475e; color: #66c0f4;">CADASTRO</span>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="steam-form-panel">
+                        <div class="mb-3">
+                            <label asp-for="Email" class="steam-meta-label">E-mail</label>
+                            <input asp-for="Email" class="steam-input" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div>
+                            <label asp-for="Senha" class="steam-meta-label">Senha</label>
+                            <input asp-for="Senha" type="password" class="steam-input" />
+                            <span asp-validation-for="Senha" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3" style="border-top: 1px solid #2a475e;">
+                        <a asp-action="Index" class="btn btn-steam-secondary">Cancelar e Voltar</a>
+                        <button type="submit" class="btn btn-steam-success">Confirmar Cadastro</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

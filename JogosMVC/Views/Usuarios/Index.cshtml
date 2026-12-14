@@ -1,0 +1,173 @@
+﻿@model IEnumerable<Usuario>
+
+@{
+    ViewData["Title"] = "Usuários";
+}
+
+<style>
+    /* Estética inspirada na Steam */
+    body {
+        background-color: #1b2838;
+        background-image: linear-gradient(rgba(23, 26, 33, 0.45), rgba(27, 40, 56, 0.65)), url('/img/Jogos.png') !important;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center center;
+        color: #c7d5e0;
+        font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    }
+
+    .steam-card {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        border-radius: 4px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .steam-header {
+        border-bottom: 1px solid #2a475e;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .steam-title {
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 300;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    .steam-table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #101822;
+        border: 1px solid #2a475e;
+        border-radius: 3px;
+    }
+
+        .steam-table thead {
+            background-color: #171a21;
+            border-bottom: 1px solid #2a475e;
+        }
+
+        .steam-table th {
+            color: #556772;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            padding: 14px 16px;
+        }
+
+        .steam-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #1f3344;
+            color: #c7d5e0;
+            vertical-align: middle;
+        }
+
+        .steam-table tbody tr:hover {
+            background-color: rgba(102, 192, 244, 0.08);
+        }
+
+    .steam-email-value {
+        color: #66c0f4;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* Botão Primário (Azul Steam) */
+    .btn-steam-primary {
+        background: linear-gradient(90deg, #47bfff 0%, #1a44c2 100%);
+        border: none;
+        color: #ffffff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 22px;
+        border-radius: 2px;
+        text-decoration: none;
+        transition: filter 0.2s;
+    }
+
+        .btn-steam-primary:hover {
+            filter: brightness(1.15);
+            color: #ffffff;
+        }
+
+    /* Botão Secundário */
+    .btn-steam-secondary {
+        background-color: rgba(103, 193, 245, 0.2);
+        color: #67c1f5;
+        border: none;
+        padding: 7px 16px;
+        border-radius: 2px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+        .btn-steam-secondary:hover {
+            background-color: #67c1f5;
+            color: #ffffff;
+        }
+
+    /* Botão Destrutivo (Vermelho) */
+    .btn-steam-danger-sm {
+        background: linear-gradient(90deg, #c92a2a 0%, #961b1b 100%);
+        border: none;
+        color: #ffffff;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 2px;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: filter 0.2s;
+    }
+
+        .btn-steam-danger-sm:hover {
+            filter: brightness(1.2);
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="steam-card p-4 p-md-5">
+
+                <div class="steam-header d-flex align-items-center justify-content-between">
+                    <h2 class="steam-title">Usuários</h2>
+                    <a asp-action="Create" class="btn btn-steam-primary">Novo Usuário</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="steam-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>E-mail</th>
+                                <th class="text-end">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var usuario in Model)
+                            {
+                                <tr>
+                                    <td>#@usuario.Id</td>
+                                    <td class="steam-email-value">@usuario.Email</td>
+                                    <td class="text-end">
+                                        <a asp-action="Edit" asp-route-id="@usuario.Id" class="btn-steam-secondary me-1">Editar</a>
+                                        <a asp-action="Delete" asp-route-id="@usuario.Id" class="btn-steam-danger-sm">Excluir</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

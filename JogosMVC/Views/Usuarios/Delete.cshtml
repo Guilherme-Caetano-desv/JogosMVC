@@ -1,0 +1,158 @@
+﻿@model Usuario
+
+@{
+    ViewData["Title"] = "Excluir Usuário";
+}
+
+<style>
+    /* Estética inspirada na Steam */
+    body {
+        background-color: #1b2838;
+        background-image: linear-gradient(rgba(23, 26, 33, 0.45), rgba(27, 40, 56, 0.65)), url('/img/Jogo3.png') !important;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        background-position: center center;
+        color: #c7d5e0;
+        font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+    }
+
+    .steam-card {
+        background-color: #171a21;
+        border: 1px solid #2a475e;
+        border-radius: 4px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .steam-header {
+        border-bottom: 1px solid #2a475e;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .steam-title {
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 300;
+        font-size: 1.5rem;
+        margin: 0;
+    }
+
+    /* Alerta de exclusão estilo Steam */
+    .steam-danger-box {
+        background-color: rgba(169, 34, 34, 0.18);
+        border: 1px solid #a92222;
+        border-left: 4px solid #ff4c4c;
+        color: #ffb3b3;
+        padding: 14px 18px;
+        border-radius: 3px;
+        margin-bottom: 24px;
+        font-size: 0.95rem;
+    }
+
+    /* Bloco de detalhes do usuário */
+    .steam-details-panel {
+        background-color: #101822;
+        border: 1px solid #2a475e;
+        border-radius: 3px;
+        padding: 20px;
+    }
+
+    .steam-user-heading {
+        color: #ffffff;
+        font-size: 1.35rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #1f3344;
+    }
+
+    .steam-meta-label {
+        color: #556772;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        display: block;
+    }
+
+    .steam-meta-value {
+        color: #66c0f4;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+    /* Botão Destrutivo (Vermelho) */
+    .btn-steam-danger {
+        background: linear-gradient(90deg, #c92a2a 0%, #961b1b 100%);
+        border: none;
+        color: #ffffff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        padding: 10px 26px;
+        border-radius: 2px;
+        transition: filter 0.2s;
+    }
+
+        .btn-steam-danger:hover {
+            filter: brightness(1.2);
+            color: #ffffff;
+        }
+
+    /* Botão Secundário (Cancelar) */
+    .btn-steam-secondary {
+        background-color: rgba(103, 193, 245, 0.2);
+        color: #67c1f5;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 2px;
+        text-decoration: none;
+        transition: background-color 0.2s, color 0.2s;
+    }
+
+        .btn-steam-secondary:hover {
+            background-color: #67c1f5;
+            color: #ffffff;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="steam-card p-4 p-md-5">
+
+                <div class="steam-header d-flex align-items-center justify-content-between">
+                    <h2 class="steam-title">Excluir Usuário</h2>
+                    <span class="badge" style="background-color: #5c1919; color: #ff8787;">REMOÇÃO</span>
+                </div>
+
+                <div class="steam-danger-box">
+                    <strong>Atenção:</strong> Tem certeza de que deseja remover este usuário permanentemente? Esta ação não poderá ser desfeita.
+                </div>
+
+                <!-- Painel com os dados do usuário -->
+                <div class="steam-details-panel">
+                    <div class="steam-user-heading">
+                        @Model.Email
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-md-4">
+                            <span class="steam-meta-label">ID da Conta</span>
+                            <span class="steam-meta-value">#@Model.Id</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Confirmação -->
+                <form asp-action="Delete" class="d-flex justify-content-between align-items-center mt-4 pt-3" style="border-top: 1px solid #2a475e;">
+                    <input type="hidden" asp-for="Id" />
+                    <a asp-action="Index" class="btn btn-steam-secondary">Cancelar e Voltar</a>
+                    <button type="submit" class="btn btn-steam-danger">Confirmar Exclusão</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
